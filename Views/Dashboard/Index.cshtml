@@ -1,0 +1,89 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card card-stats bg-primary text-white mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total Tasks</h5>
+                <h2 class="card-text display-4">@ViewBag.TotalTasks</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-stats bg-warning text-dark mb-3">
+            <div class="card-body">
+                <h5 class="card-title">To Do</h5>
+                <h2 class="card-text display-4">@ViewBag.ToDo</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-stats bg-info text-dark mb-3">
+            <div class="card-body">
+                <h5 class="card-title">In Progress</h5>
+                <h2 class="card-text display-4">@ViewBag.InProgress</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-stats bg-success text-white mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Done</h5>
+                <h2 class="card-text display-4">@ViewBag.Done</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white border-0">
+                <h5 class="mb-0">Recent Tasks</h5>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Title</th>
+                            <th>Status</th>
+                            <th>Priority</th>
+                            <th>Assigned To</th>
+                            <th>Due Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var task in ViewBag.RecentTasks)
+                        {
+                            <tr>
+                                <td>@task.Title</td>
+                                <td>
+                                    @if(task.Status == SMT.Web.Models.TaskStatus.Done) {
+                                        <span class="badge bg-success">Done</span>
+                                    } else if (task.Status == SMT.Web.Models.TaskStatus.InProgress) {
+                                        <span class="badge bg-info text-dark">In Progress</span>
+                                    } else {
+                                        <span class="badge bg-secondary">To Do</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if(task.Priority == SMT.Web.Models.TaskPriority.High) {
+                                        <span class="text-danger fw-bold">High</span>
+                                    } else if (task.Priority == SMT.Web.Models.TaskPriority.Medium) {
+                                        <span class="text-warning fw-bold">Medium</span>
+                                    } else {
+                                        <span class="text-secondary">Low</span>
+                                    }
+                                </td>
+                                <td>@(task.AssignedToUser?.FullName ?? "Unassigned")</td>
+                                <td>@task.DueDate.ToShortDateString()</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
